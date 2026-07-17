@@ -12,6 +12,7 @@ export type InputDateProps<T extends FieldValues> = {
   label: string
   disabled?: boolean
   fullWidth?: boolean
+  onValueChange?: (value: string) => void
 }
 
 export default function InputDate<T extends FieldValues>({
@@ -20,6 +21,7 @@ export default function InputDate<T extends FieldValues>({
   label,
   disabled = false,
   fullWidth = true,
+  onValueChange,
 }: InputDateProps<T>) {
   return (
     <Controller
@@ -36,6 +38,10 @@ export default function InputDate<T extends FieldValues>({
           fullWidth={fullWidth}
           error={!!fieldState.error}
           helperText={fieldState.error?.message}
+          onChange={(event) => {
+            field.onChange(event)
+            onValueChange?.(event.target.value)
+          }}
           slotProps={{
             inputLabel: { shrink: true },
           }}

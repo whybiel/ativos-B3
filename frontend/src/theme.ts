@@ -18,14 +18,37 @@ export const theme = createTheme({
     },
     text: {
       primary: '#4b5842',
-      secondary: '#4b5842',
+      secondary: '#5f6b58',
     },
   },
   typography: {
-    fontFamily: "'Roboto', sans-serif",
-    h5: {
+    fontFamily: "'Source Sans 3', sans-serif",
+    h1: {
+      fontFamily: "'DM Sans', sans-serif",
       fontWeight: 700,
+      letterSpacing: '-0.02em',
       color: '#4b5842',
+    },
+    h2: {
+      fontFamily: "'DM Sans', sans-serif",
+      fontWeight: 700,
+      letterSpacing: '-0.02em',
+      color: '#4b5842',
+    },
+    h5: {
+      fontFamily: "'DM Sans', sans-serif",
+      fontWeight: 700,
+      letterSpacing: '-0.01em',
+      color: '#4b5842',
+    },
+    h6: {
+      fontFamily: "'DM Sans', sans-serif",
+      fontWeight: 600,
+      color: '#4b5842',
+    },
+    button: {
+      fontFamily: "'DM Sans', sans-serif",
+      fontWeight: 600,
     },
   },
   shape: {
@@ -48,6 +71,13 @@ export const theme = createTheme({
       styleOverrides: {
         root: {
           backgroundColor: '#ffffff',
+        },
+      },
+    },
+    MuiCssBaseline: {
+      styleOverrides: {
+        body: {
+          backgroundColor: 'transparent',
         },
       },
     },

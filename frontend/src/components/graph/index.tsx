@@ -1,7 +1,5 @@
 import { LineChart } from '@mui/x-charts/LineChart'
 import type { XAxis } from '@mui/x-charts/models'
-import Typography from '@mui/material/Typography'
-import Box from '@mui/material/Box'
 import {
   buildChartDataset,
   dateAxisFormatter,
@@ -16,23 +14,7 @@ export type GraphProps = {
 
 export default function Graph({ data, height = 300 }: GraphProps) {
   if (!data?.series.length) {
-    return (
-      <Box
-        sx={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          height,
-          border: '1px dashed',
-          borderColor: 'divider',
-          borderRadius: 1,
-        }}
-      >
-        <Typography color="text.secondary">
-          Nenhum dado para exibir. Busque o histórico das ações.
-        </Typography>
-      </Box>
-    )
+    return null
   }
 
   const dataset = buildChartDataset(data)
@@ -57,10 +39,10 @@ export default function Graph({ data, height = 300 }: GraphProps) {
     <LineChart
       dataset={dataset}
       xAxis={xAxis}
-      yAxis={[{ valueFormatter: priceFormatter }]}
+      yAxis={[{ valueFormatter: priceFormatter, width: 'auto' }]}
       series={series}
       height={height}
-      grid={{ vertical: true, horizontal: true }}
+      grid={{ vertical: true, horizontal: false }}
       slotProps={{
         legend: {
           direction: 'horizontal',
